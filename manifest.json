@@ -1,0 +1,12 @@
+{
+  "name": "Kana & Kanji Flashcards",
+  "short_name": "Kana Cards",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#17151f",
+  "theme_color": "#2d1b54",
+  "icons": [
+    { "src": "icons/icon.png", "sizes": "1024x1024", "type": "image/png" }
+  ]
+}

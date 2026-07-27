@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<title>Kana &amp; Kanji Flashcards</title>
+
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#2d1b54" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Kana Cards" />
+<link rel="apple-touch-icon" href="icons/icon.png" />
+<link rel="icon" href="icons/icon.png" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <h1>字 Flashcards</h1>
+  <div class="stats">
+    <span id="mastered-count">0</span> / <span id="total-count">0</span> mastered
+  </div>
+</header>
+
+<div class="controls">
+  <div class="category-pills" id="category-pills">
+    <button class="pill" data-cat="hiragana" type="button">Hiragana</button>
+    <button class="pill" data-cat="katakana" type="button">Katakana</button>
+    <button class="pill" data-cat="kanji" type="button">Kanji</button>
+  </div>
+  <div class="mode-toggle" id="mode-toggle">
+    <button class="mode-btn" data-mode="study" type="button">Study</button>
+    <button class="mode-btn" data-mode="quiz" type="button">Quiz</button>
+  </div>
+</div>
+
+<main id="study-view" class="view">
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+
+  <div id="card" class="card">
+    <div class="card-inner">
+      <div class="card-face card-front">
+        <span id="card-front-text" class="glyph"></span>
+      </div>
+      <div class="card-face card-back">
+        <div id="card-back-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="hint">Tap the card to flip &middot; use arrows to move between cards</p>
+
+  <div class="nav-row">
+    <button id="prev-btn" class="nav-btn" type="button" title="Previous">&larr;</button>
+    <button id="still-learning-btn" class="grade-btn learning" type="button">Still learning</button>
+    <button id="know-it-btn" class="grade-btn known" type="button">Got it</button>
+    <button id="next-btn" class="nav-btn" type="button" title="Next">&rarr;</button>
+  </div>
+</main>
+
+<main id="quiz-view" class="view hidden">
+  <div class="progress-bar"><div class="progress-fill" id="quiz-progress-fill"></div></div>
+
+  <div class="quiz-score">Score: <span id="quiz-score">0</span> / <span id="quiz-total">0</span></div>
+
+  <div id="quiz-card" class="card quiz-card">
+    <span id="quiz-front-text" class="glyph"></span>
+  </div>
+
+  <div id="quiz-options" class="quiz-options"></div>
+</main>
+
+<p id="empty-state" class="empty hidden">Pick at least one category above to start studying.</p>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
